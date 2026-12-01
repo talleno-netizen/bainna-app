@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بيننا 🤍</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap');
+
+:root {
+  --pink:#f3dce5;
+  --cream:#fffaf4;
+  --purple:#dcd2ee;
+  --dark:#51465d;
+  --green:#dce9dc;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:'Cairo',sans-serif;
+  color:var(--dark);
+  background:linear-gradient(145deg,#fffaf4,#f8eaf0,#eee8f7);
+  min-height:100vh;
+}
+header {
+  text-align:center;
+  padding:25px 15px 15px;
+}
+header h1 {
+  font-family:'Amiri',serif;
+  font-size:42px;
+  margin:0;
+}
+header p {margin:0;color:#93849b}
+nav {
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:10px;
+  position:sticky;
+  top:0;
+  background:#fffaf4eF;
+  z-index:5;
+  justify-content:flex-start;
+}
+nav button {
+  border:0;
+  border-radius:22px;
+  padding:10px 15px;
+  background:#eee5ef;
+  color:var(--dark);
+  font-family:inherit;
+  white-space:nowrap;
+  cursor:pointer;
+}
+nav button.active {background:#cbb9dc;color:#fff}
+main {max-width:850px;margin:auto;padding:15px}
+.page {display:none;animation:appear .35s}
+.page.active {display:block}
+@keyframes appear {from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.card {
+  background:#ffffffc9;
+  border:1px solid #fff;
+  border-radius:25px;
+  padding:20px;
+  margin-bottom:15px;
+  box-shadow:0 8px 25px #8f789018;
+}
+h2 {font-family:'Amiri',serif;font-size:28px;margin:0 0 8px}
+h3 {margin:8px 0}
+p {line-height:1.8}
+.hero {
+  background:linear-gradient(140deg,#f1dce9,#e8e0f3,#e5eee3);
+  text-align:center;
+  padding:35px 20px;
+  border-radius:28px;
+}
+.hero .dog {font-size:85px;animation:bob 3s infinite ease-in-out}
+@keyframes bob {50%{transform:translateY(-9px) rotate(3deg)}}
+.small {font-size:13px;color:#91839a}
+.grid {display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.option {
+  border:2px solid transparent;
+  border-radius:20px;
+  background:#fffaf5;
+  padding:14px;
+  text-align:center;
+  cursor:pointer;
+  transition:.2s;
+}
+.option.selected {border-color:#bca5d3;background:#f3eafa}
+.option .emoji {font-size:42px;display:block}
+button.action {
+  border:0;
+  border-radius:18px;
+  padding:11px 18px;
+  background:#bba6d0;
+  color:white;
+  font-family:inherit;
+  cursor:pointer;
+  margin:5px;
+}
+button.soft {background:#f2e4ec;color:#6b5870}
+input,textarea,select {
+  width:100%;
+  padding:12px;
+  border:1px solid #e7dce8;
+  border-radius:15px;
+  background:#fffdfb;
+  font:inherit;
+  margin:7px 0;
+  color:var(--dark);
+}
+.stars {background:#fff4d9;border-radius:20px;padding:10px 15px;display:inline-block}
+.house-scene {
+  text-align:center;
+  padding:30px 15px;
+  background:linear-gradient(#e8e3f4,#f7e8ed,#e4eddf);
+  border-radius:25px;
+}
+.house-scene .big {font-size:95px}
+.photo-wall {display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.photo-wall img {width:100%;border-radius:15px;object-fit:cover;max-height:220px}
+.message {background:#f4e9f1;padding:12px;border-radius:18px;margin:8px 0}
+footer {text-align:center;padding:30px;color:#9c8ca1}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>بيننا 🤍</h1>
+  <p>عالم صغير... يجمع عالمين</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showPage('home',this)">🏡 البيت</button>
+  <button onclick="showPage('stoli',this)">🐶 ستولي</button>
+  <button onclick="showPage('games',this)">🎮 الألعاب</button>
+  <button onclick="showPage('cafe',this)">☕ المقهى</button>
+  <button onclick="showPage('space',this)">🔭 المرصد</button>
+  <button onclick="showPage('memories',this)">📸 الذكريات</button>
+  <button onclick="showPage('chat',this)">💌 الشات</button>
+</nav>
+
+<main>
+
+<section id="home" class="page active">
+  <div class="hero">
+    <div class="dog">🐶</div>
+    <h2>أهلًا بعودتك!</h2>
+    <p>خدي نفس... هون إلكم عالمكم الصغير 🤍</p>
+    <div class="stars">⭐ <span id="starCount">0</span> نجمة</div>
+  </div>
+
+  <div class="card">
+    <h2>اختاري بيت عالمنا</h2>
+    <p class="small">أول خطوة في رحلتنا... اختاري البيت اللي بتحبيه.</p>
+    <div class="grid">
+      <div class="option" onclick="chooseHouse('كوخ الحكايات','🏡',this)">
+        <span class="emoji">🏡</span><b>كوخ الحكايات</b>
+        <p class="small">دافئ ومحاط بالورد</p>
+      </div>
+      <div class="option" onclick="chooseHouse('القصر الخيالي','🏰',this)">
+        <span class="emoji">🏰</span><b>القصر الخيالي</b>
+        <p class="small">قصر صغير ساحر</p>
+      </div>
+      <div class="option" onclick="chooseHouse('بيت الشجرة','🌳',this)">
+        <span class="emoji">🌳</span><b>بيت الشجرة</b>
+        <p class="small">بين الأغصان</p>
+      </div>
+      <div class="option" onclick="chooseHouse('البيت الأوروبي','🏠',this)">
+        <span class="emoji">🏠</span><b>البيت الأوروبي</b>
+        <p class="small">شرفة مليانة زهور</p>
+      </div>
+    </div>
+    <p id="houseChoice">لسه ما اخترنا بيتنا 🤍</p>
+  </div>
+
+  <div class="house-scene">
+    <div class="big" id="houseEmoji">🏡</div>
+    <h2 id="houseName">عالمنا بانتظارنا</h2>
+    <p>🌷 حديقة ورد · ☕ مقهى · 🔭 مرصد فوق السطح</p>
+  </div>
+
+  <div class="card">
+    <h2>عالم بيننا الحيّ ✨</h2>
+    <p>🌸 مفاجآت يومية وأحداث غير متوقعة.</p>
+    <p>🐾 مهمة لطيفة من ستولي.</p>
+    <p>🎁 هدايا وأشياء جديدة نكتشفها.</p>
+  </div>
+</section>
+
+<section id="stoli" class="page">
+  <div class="hero">
+    <div class="dog">🐶</div>
+    <h2>ستولي</h2>
+    <p>كائننا القطني المشاغب 🤍</p>
+    <p>مرحبًا! اشتقت ألعب معكم!</p>
+  </div>
+  <div class="card">
+    <h2>خزانة ستولي 🎀</h2>
+    <p>اختاري له لبس اليوم:</p>
+    <div class="grid">
+      <div class="option" onclick="dress('🎀')"><span class="emoji">🎀</span>ربطة لطيفة</div>
+      <div class="option" onclick="dress('🧥')"><span class="emoji">🧥</span>كنزة شتوية</div>
+      <div class="option" onclick="dress('👒')"><span class="emoji">👒</span>قبعة</div>
+      <div class="option" onclick="dress('🕶️')"><span class="emoji">🕶️</span>نظارات مضحكة</div>
+      <div class="option" onclick="dress('🌙')"><span class="emoji">🌙</span>بيجاما</div>
+      <div class="option" onclick="dress('🚀')"><span class="emoji">🚀</span>بدلة فضاء</div>
+    </div>
+    <h3>إطلالة ستولي:</h3>
+    <div id="outfit" style="font-size:45px">🎀</div>
+  </div>
+  <div class="card">
+    <h2>شو نعمل مع ستولي؟</h2>
+    <button class="action" onclick="stoliAction('ستولي مبسوط وبلعب! 🐾')">نلعب 🎾</button>
+    <button class="action" onclick="stoliAction('ستولي أكل وصار سعيد! 🦴')">نطعميه 🦴</button>
+    <button class="action" onclick="stoliAction('ستولي نام بين الغيوم ☁️')">ينام 💤</button>
+    <p id="stoliReply">ستولي بستنى اهتمامكم!</p>
+  </div>
+</section>
+
+<section id="games" class="page">
+  <div class="hero">
+    <h2>وقت اللعب! 🎮</h2>
+    <p>مين رح تفوز اليوم؟</p>
+  </div>
+  <div class="card">
+    <h2>🐾 ستولي خربها</h2>
+    <p>دخلتوا الحديقة ولقيتوا فوضى غريبة... شو عمل ستولي؟</p>
+    <button class="action" onclick="gameAnswer('ستولي زرع السكاكر بالحديقة! 🍬')">زرع سكاكر 🍬</button>
+    <button class="action" onclick="gameAnswer('ستولي خبّى كل الجوارب! 🧦')">خبّى الجوارب 🧦</button>
+    <button class="action" onclick="gameAnswer('ستولي نام داخل أصيص الورد! 🌷')">نام بالورد 🌷</button>
+    <p id="gameReply"></p>
+  </div>
+  <div class="card">
+    <h2>🤪 مين المجنونة؟</h2>
+    <p id="question">لو ستولي صار مدير البيت، شو أول قرار رح ياخده؟</p>
+    <button class="action soft" onclick="vote('ممنوع النوم إلا جنبه')">ممنوع النوم إلا جنبه 🐶</button>
+    <button class="action soft" onclick="vote('قهوة ومارشميلو كل يوم')">قهوة ومارشميلو كل يوم ☕</button>
+    <button class="action soft" onclick="vote('نحوّل البيت لمسبح')">نحوّل البيت لمسبح 🏊</button>
+    <p id="voteReply"></p>
+  </div>
+  <div class="card">
+    <h2>🏆 مكافآتنا</h2>
+    <p>كل فوز ممكن يضيف نجوم لعالمنا.</p>
+    <button class="action" onclick="earnStar()">جربي مكافأة تجريبية ⭐</button>
+  </div>
+</section>
+
+<section id="cafe" class="page">
+  <div class="hero">
+    <h2>مقهى بيننا ☕</h2>
+    <p>قهوة دافئة وحلويات وأحلى جلسة.</p>
+  </div>
+  <div class="card">
+    <h2>حضّري مشروبك</h2>
+    <label>اختاري المشروب</label>
+    <select id="drink">
+      <option>قهوة</option>
+      <option>لاتيه</option>
+      <option>موكا</option>
+      <option>هوت شوكليت</option>
+      <option>شاي</option>
+      <option>قهوة مثلجة</option>
+    </select>
+    <label>الإضافات</label>
+    <div class="grid">
+      <div class="option" onclick="addTopping('مارشميلو')"><span class="emoji">🍡</span>مارشميلو</div>
+      <div class="option" onclick="addTopping('سوس ملون')"><span class="emoji">🍭</span>سوس ملون</div>
+      <div class="option" onclick="addTopping('كراميل')"><span class="emoji">🍯</span>كراميل</div>
+      <div class="option" onclick="addTopping('سكاكر')"><span class="emoji">🍬</span>سكاكر</div>
+      <div class="option" onclick="addTopping('كريمة')"><span class="emoji">🍦</span>كريمة</div>
+      <div class="option" onclick="addTopping('شوكولاتة')"><span class="emoji">🍫</span>شوكولاتة</div>
+    </div>
+    <p id="toppings">الإضافات: لا يوجد</p>
+    <button class="action" onclick="makeDrink()">حضّري مشروبي ☕</button>
+    <h3 id="drinkResult"></h3>
+  </div>
+  <div class="card">
+    <h2>ركن الحلويات 🍰</h2>
+    <p>كوكيز، دونات، كيك، آيس كريم... وكل وحدة تزين حصتها!</p>
+    <div style="font-size:45px;text-align:center">🍩 🍪 🧁 🍦 🍰</div>
+  </div>
+</section>
+
+<section id="space" class="page">
+  <div class="hero" style="background:linear-gradient(145deg,#34304e,#635a82,#a99cbd);color:white">
+    <h2>مرصد بيننا 🔭</h2>
+    <p>فوق سطح بيتنا... وتحت سماء مليانة أسرار.</p>
+    <div style="font-size:65px">🌙 ✨ 🪐 ⭐</div>
+  </div>
+  <div class="card">
+    <h2>مرصدنا الخاص</h2>
+    <p>🔭 تلسكوب لمراقبة السماء.</p>
+    <p>🌌 خريطة النجوم والكوكبات.</p>
+    <p>🪐 موسوعة صغيرة للكواكب.</p>
+    <p>📔 دفتر لاكتشافاتنا السماوية.</p>
+  </div>
+  <div class="card">
+    <h2>شو بدنا نراقب الليلة؟</h2>
+    <div class="grid">
+      <div class="option" onclick="observe('القمر 🌙')"><span class="emoji">🌙</span>القمر</div>
+      <div class="option" onclick="observe('زحل 🪐')"><span class="emoji">🪐</span>زحل</div>
+      <div class="option" onclick="observe('النجوم ⭐')"><span class="emoji">⭐</span>النجوم</div>
+      <div class="option" onclick="observe('المجرات 🌌')"><span class="emoji">🌌</span>المجرات</div>
+    </div>
+    <p id="observation">اختاري وجهتنا السماوية.</p>
+  </div>
+</section>
+
+<section id="memories" class="page">
+  <div class="hero">
+    <h2>دفتر ذكرياتنا 📸</h2>
+    <p>صور صغيرة، لحظات كبيرة.</p>
+  </div>
+  <div class="card">
+    <h2>ضيفي صورة</h2>
+    <input type="file" accept="image/*" id="photoInput">
+    <input id="photoCaption" placeholder="اكتبي تعليقًا صغيرًا على الصورة...">
+    <button class="action" onclick="addPhoto()">أضيفي للذكريات 🤍</button>
+    <p class="small">الصور هنا تظهر على هذا الجهاز فقط في هذه النسخة التجريبية.</p>
+  </div>
+  <div class="card">
+    <h2>ألبوم بيننا</h2>
+    <div class="photo-wall" id="photoWall"></div>
+  </div>
+</section>
+
+<section id="chat" class="page">
+  <div class="hero">
+    <h2>مساحة الحكي 💌</h2>
+    <p>كل الحكايات إلها مكان هون.</p>
+  </div>
+  <div class="card">
+    <div id="messages">
+      <div class="message">🤍 أهلًا في عالم بيننا!</div>
+    </div>
+    <textarea id="messageText" rows="2" placeholder="اكتبي رسالة..."></textarea>
+    <button class="action" onclick="sendMessage()">إرسال 💌</button>
+    <p class="small">الشات في هذه النسخة تجريبي ومحلي، وليس متصلًا بحساب صاحبتك بعد.</p>
+  </div>
+</section>
+
+</main>
+<footer>صُنع بحب لعالم بيننا 🤍</footer>
+
+<script>
+let stars = Number(localStorage.getItem('bainnaStars') || 0);
+let toppings = [];
+let photos = [];
+
+function showPage(id,btn) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function chooseHouse(name,emoji,el) {
+  document.querySelectorAll('#home .option').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('houseChoice').textContent='اخترنا: '+name+' 🤍';
+  document.getElementById('houseName').textContent=name;
+  document.getElementById('houseEmoji').textContent=emoji;
+  localStorage.setItem('bainnaHouse',name);
+  localStorage.setItem('bainnaHouseEmoji',emoji);
+}
+
+function dress(item) {
+  document.getElementById('outfit').textContent=item;
+  document.querySelector('#stoli .dog').textContent='🐶 '+item;
+}
+function stoliAction(text) {
+  document.getElementById('stoliReply').textContent=text;
+}
+function gameAnswer(text) {
+  document.getElementById('gameReply').textContent=text;
+}
+function vote(answer) {
+  document.getElementById('voteReply').textContent='اختيارك: '+answer+' 🤭';
+}
+function earnStar() {
+  stars++;
+  saveStars();
+  alert('كسبتي نجمة تجريبية! ⭐');
+}
+function saveStars() {
+  localStorage.setItem('bainnaStars',stars);
+  document.getElementById('starCount').textContent=stars;
+}
+function addTopping(item) {
+  toppings.push(item);
+  document.getElementById('toppings').textContent='الإضافات: '+toppings.join('، ');
+}
+function makeDrink() {
+  const drink=document.getElementById('drink').value;
+  document.getElementById('drinkResult').textContent=
+    '☕ مشروبك: '+drink+' مع '+(toppings.join('، ') || 'بدون إضافات')+' 🤎';
+  toppings=[];
+  document.getElementById('toppings').textContent='الإضافات: لا يوجد';
+}
+function observe(thing) {
+  document.getElementById('observation').textContent='وجهتنا الليلة: '+thing+' ✨';
+}
+function addPhoto() {
+  const file=document.getElementById('photoInput').files[0];
+  if(!file) {alert('اختاري صورة أولًا 🤍');return;}
+  const reader=new FileReader();
+  reader.onload=function(e) {
+    const img=document.createElement('img');
+    img.src=e.target.result;
+    img.alt='ذكرى من بيننا';
+    const wall=document.getElementById('photoWall');
+    const box=document.createElement('div');
+    box.appendChild(img);
+    const caption=document.createElement('p');
+    caption.textContent=document.getElementById('photoCaption').value || 'ذكرى جميلة 🤍';
+    box.appendChild(caption);
+    wall.prepend(box);
+  };
+  reader.readAsDataURL(file);
+}
+function sendMessage() {
+  const input=document.getElementById('messageText');
+  if(!input.value.trim()) return;
+  const msg=document.createElement('div');
+  msg.className='message';
+  msg.textContent='🤍 '+input.value;
+  document.getElementById('messages').appendChild(msg);
+  input.value='';
+}
+saveStars();
+
+const savedHouse=localStorage.getItem('bainnaHouse');
+const savedEmoji=localStorage.getItem('bainnaHouseEmoji');
+if(savedHouse && savedEmoji) {
+  document.getElementById('houseName').textContent=savedHouse;
+  document.getElementById('houseEmoji').textContent=savedEmoji;
+  document.getElementById('houseChoice').textContent='البيت المختار: '+savedHouse;
+}
+</script>
+</body>
+</html>
