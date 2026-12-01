@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
- <script type="importmap">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بيننا 🤍</title>
+
+<script type="importmap">
 {
   "imports": {
     "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -8,45 +13,102 @@
   }
 }
 </script>
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>بيننا 🤍</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;overflow:hidden;font-family:Arial,sans-serif;background:#dce9df}
+body{
+ margin:0;overflow:hidden;
+ font-family:Arial,sans-serif;
+ background:#dce9df
+}
 #world{position:fixed;inset:0}
 #intro{
-position:fixed;inset:0;z-index:5;
-display:flex;align-items:center;justify-content:center;
-background:linear-gradient(145deg,#f8e9ed,#e6eee2);
-text-align:center;padding:25px;
+ position:fixed;inset:0;z-index:5;
+ display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(145deg,#f8e9ed,#e6eee2);
+ text-align:center;padding:25px
 }
 .panel{
-background:#fff9f5eF;border-radius:30px;padding:32px 24px;
-width:min(90%,370px);box-shadow:0 15px 50px #8b718333;
+ background:#fff9f5ef;border-radius:30px;
+ padding:32px 24px;width:min(90%,370px);
+ box-shadow:0 15px 50px #8b718333
 }
 h1{color:#876b85;font-size:42px;margin:8px}
 p{color:#8e8290;line-height:1.8}
 button{
-border:0;border-radius:22px;padding:14px 25px;
-background:#a98da9;color:white;font-size:17px;
-cursor:pointer;margin:7px;
+ border:0;border-radius:22px;padding:13px 20px;
+ background:#a98da9;color:white;font-size:16px;
+ cursor:pointer;margin:5px
+}
+input{
+ width:100%;padding:13px;margin:7px 0;
+ border:1px solid #e6d9e3;border-radius:15px;
+ font-size:15px;outline:none;
+ background:#fffdfb
 }
 #hud{
-display:none;position:fixed;top:15px;right:15px;left:15px;
-z-index:3;justify-content:space-between;align-items:center;
-pointer-events:none;
+ display:none;position:fixed;top:15px;right:15px;left:15px;
+ z-index:3;justify-content:space-between;align-items:center;
+ pointer-events:none
 }
-#hud button{pointer-events:auto;background:#fffaf0;color:#806c82;
-padding:11px 16px;font-size:14px;box-shadow:0 3px 15px #5552}
+#hud button{
+ pointer-events:auto;background:#fffaf0;color:#806c82;
+ padding:11px 15px;font-size:14px;
+ box-shadow:0 3px 15px #5552
+}
 #hint{
-position:fixed;bottom:18px;left:0;right:0;text-align:center;
-color:#fff;background:#665b5588;padding:12px;z-index:2;
-font-size:13px;display:none;pointer-events:none;
+ position:fixed;bottom:18px;left:0;right:0;
+ text-align:center;color:white;background:#665b5588;
+ padding:12px;z-index:2;font-size:13px;
+ display:none;pointer-events:none
 }
+#chatPanel{
+ display:none;position:fixed;inset:10px;z-index:10;
+ background:#fff9f5;border-radius:25px;
+ box-shadow:0 10px 40px #55445555;
+ padding:18px;overflow:auto;
+ max-width:500px;margin:auto;
+}
+.chatTitle{
+ color:#876b85;font-size:25px;
+ text-align:center;margin:5px 0 15px
+}
+.smallText{font-size:13px;color:#9a8b96}
+#authBox,#roomBox,#chatBox{text-align:center}
+#chatMessages{
+ height:45vh;overflow-y:auto;
+ background:#f7f0f1;border-radius:18px;
+ padding:12px;margin:12px 0;
+ display:flex;flex-direction:column;gap:9px;
+}
+.message{
+ max-width:85%;padding:10px 14px;
+ border-radius:17px;text-align:right;
+ overflow-wrap:anywhere;line-height:1.6
+}
+.mine{background:#d9c9df;align-self:flex-start}
+.theirs{background:#e5eadf;align-self:flex-end}
+.message small{
+ display:block;font-size:10px;color:#807483;
+ margin-top:4px
+}
+#sendRow{display:flex;gap:5px;align-items:center}
+#sendRow input{flex:1;min-width:0}
+#sendRow button{white-space:nowrap}
+#status{
+ color:#9b788e;font-size:13px;
+ line-height:1.6;margin:8px
+}
+#inviteCode{
+ background:#f1e8ef;border-radius:15px;
+ padding:12px;font-size:22px;
+ letter-spacing:3px;color:#80617e;
+ margin:12px
+}
+.hidden{display:none!important}
 </style>
 </head>
+
 <body>
 <div id="world"></div>
 
@@ -54,7 +116,8 @@ font-size:13px;display:none;pointer-events:none;
  <div class="panel">
   <div style="font-size:65px">🌷</div>
   <h1>بيننا</h1>
-  <p>عالم صغير، مليان تفاصيل حلوة<br>ومكان إلكم بعيد عن ضجة العالم.</p>
+  <p>عالم صغير، مليان تفاصيل حلوة<br>
+  ومكان إلكم بعيد عن ضجة العالم.</p>
   <div style="font-size:55px">🐶</div>
   <p>ستولي مستنيكم!</p>
   <button id="enter">ادخلي عالمنا 🤍</button>
@@ -63,20 +126,79 @@ font-size:13px;display:none;pointer-events:none;
 
 <div id="hud">
  <button id="home">بيننا 🌷</button>
- <button id="camera">تغيير زاوية الرؤية</button>
+ <div>
+  <button id="camera">تغيير زاوية الرؤية</button>
+  <button id="openChat">محادثتنا 💌</button>
+ </div>
 </div>
-<div id="hint">اسحبي بإصبعك لتدوير الكاميرا، وقرّبي بإصبعين لاستكشاف عالمنا</div>
+
+<div id="hint">
+ اسحبي بإصبعك لتدوير الكاميرا، وقرّبي بإصبعين لاستكشاف عالمنا
+</div>
+
+<div id="chatPanel">
+ <h2 class="chatTitle">مساحتنا الصغيرة 💌</h2>
+
+ <div id="authBox">
+  <p>أهلًا في عالم بيننا 🤍</p>
+  <p class="smallText">اعملي حسابك أو سجلي دخولك للمتابعة.</p>
+  <input id="email" type="email" placeholder="البريد الإلكتروني">
+  <input id="password" type="password" placeholder="كلمة المرور">
+  <button id="signup">إنشاء حساب</button>
+  <button id="login">تسجيل الدخول</button>
+ </div>
+
+ <div id="roomBox" class="hidden">
+  <p>حسابك جاهز! 🌷</p>
+  <p>اعملي غرفة جديدة وابعتي رمزها لصاحبتك، أو أدخلي رمز غرفتها.</p>
+  <button id="createRoom">إنشاء غرفتنا 🤍</button>
+  <p>أو</p>
+  <input id="inviteInput" placeholder="رمز الدعوة">
+  <button id="joinRoom">انضمام للغرفة</button>
+  <div id="inviteInfo" class="hidden">
+   <p>هذا رمز دعوتك، ابعتيه لصاحبتك:</p>
+   <div id="inviteCode"></div>
+   <button id="copyInvite">نسخ الرمز</button>
+  </div>
+ </div>
+
+ <div id="chatBox" class="hidden">
+  <p class="smallText">حديثنا يظل بيننا 🤍</p>
+  <div id="chatMessages"></div>
+  <div id="sendRow">
+   <input id="messageInput" placeholder="اكتبي رسالة..." maxlength="4000">
+   <button id="sendMessage">إرسال</button>
+  </div>
+  <button id="backToWorld">العودة للعالم 🌷</button>
+ </div>
+
+ <p id="status"></p>
+ <button id="closeChat" style="background:#e8dce7;color:#806c82">
+  إغلاق ✕
+ </button>
+</div>
 
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
 
+/* ربط Supabase */
+const SUPABASE_URL =
+ 'https://vypigyfjkeidzlqtrhrn.supabase.co';
+
+const SUPABASE_KEY =
+ 'sb_publishable_ChUtpsESwG6_Rb4w6n9yNA_oTx1_v1';
+
+const sb = createClient(SUPABASE_URL,SUPABASE_KEY);
+
+/* عالم بيننا */
 const scene=new THREE.Scene();
 scene.background=new THREE.Color('#dce9df');
 scene.fog=new THREE.Fog('#dce9df',18,45);
 
 const camera=new THREE.PerspectiveCamera(
-45,innerWidth/innerHeight,0.1,100
+ 45,innerWidth/innerHeight,.1,100
 );
 camera.position.set(9,8,12);
 
@@ -95,6 +217,7 @@ controls.maxDistance=23;
 controls.maxPolarAngle=Math.PI/2.05;
 
 scene.add(new THREE.HemisphereLight('#fff7ed','#81977c',2));
+
 const sun=new THREE.DirectionalLight('#fff2d7',3);
 sun.position.set(-5,12,7);
 sun.castShadow=true;
@@ -103,14 +226,18 @@ scene.add(sun);
 function material(color,roughness=1){
  return new THREE.MeshStandardMaterial({color,roughness});
 }
+
 function box(x,y,z,w,h,d,color){
  const m=new THREE.Mesh(
   new THREE.BoxGeometry(w,h,d),material(color)
  );
  m.position.set(x,y,z);
- m.castShadow=true;m.receiveShadow=true;
- scene.add(m);return m;
+ m.castShadow=true;
+ m.receiveShadow=true;
+ scene.add(m);
+ return m;
 }
+
 function sphere(parent,x,y,z,sx,sy,sz,color){
  const m=new THREE.Mesh(
   new THREE.SphereGeometry(1,24,18),material(color)
@@ -118,10 +245,11 @@ function sphere(parent,x,y,z,sx,sy,sz,color){
  m.position.set(x,y,z);
  m.scale.set(sx,sy,sz);
  m.castShadow=true;
- parent.add(m);return m;
+ parent.add(m);
+ return m;
 }
 
-// الحديقة
+/* الحديقة */
 const ground=new THREE.Mesh(
  new THREE.PlaneGeometry(60,60),
  material('#a9c49e')
@@ -130,7 +258,6 @@ ground.rotation.x=-Math.PI/2;
 ground.receiveShadow=true;
 scene.add(ground);
 
-// ممر الحديقة
 for(let i=0;i<6;i++){
  const stone=new THREE.Mesh(
   new THREE.CylinderGeometry(.55,.55,.09,24),
@@ -141,11 +268,10 @@ for(let i=0;i<6;i++){
  scene.add(stone);
 }
 
-// البيت
+/* البيت */
 box(-4,1.6,-2,4.5,3.2,3.7,'#f4dfd0');
 box(-4,3.8,-2,5.1,.3,4.3,'#9b778b');
 
-// السقف
 const roof=new THREE.Mesh(
  new THREE.ConeGeometry(3.4,2.5,4),
  material('#a97983')
@@ -155,24 +281,27 @@ roof.rotation.y=Math.PI/4;
 roof.castShadow=true;
 scene.add(roof);
 
-// الباب والشبابيك
 box(-4,.95,-.1,1.05,1.9,.12,'#987b69');
 box(-5.3,2,-.08,.8,.9,.12,'#b5d4d5');
 box(-2.7,2,-.08,.8,.9,.12,'#b5d4d5');
 
-// الأشجار
+/* الأشجار */
 function tree(x,z){
  const trunk=new THREE.Mesh(
   new THREE.CylinderGeometry(.18,.25,1.5,12),
   material('#92745b')
  );
- trunk.position.set(x,.75,z);scene.add(trunk);
+ trunk.position.set(x,.75,z);
+ scene.add(trunk);
  sphere(scene,x,2,z,.95,1.15,.95,'#779b79');
  sphere(scene,x-.5,1.8,z,.65,.7,.65,'#8eae89');
 }
-tree(5,-3);tree(6,3);tree(-7,3);tree(-7,-5);
+tree(5,-3);
+tree(6,3);
+tree(-7,3);
+tree(-7,-5);
 
-// الورود
+/* الورود */
 function flower(x,z,color){
  const g=new THREE.Group();
  for(let i=0;i<5;i++){
@@ -181,13 +310,17 @@ function flower(x,z,color){
    .12,.12,.12,color);
  }
  sphere(g,0,.25,0,.09,.09,.09,'#e9c56e');
+
  const stem=new THREE.Mesh(
   new THREE.CylinderGeometry(.025,.035,.35,8),
   material('#628968')
  );
- stem.position.y=.02;g.add(stem);
- g.position.set(x,0,z);scene.add(g);
+ stem.position.y=.02;
+ g.add(stem);
+ g.position.set(x,0,z);
+ scene.add(g);
 }
+
 for(let i=0;i<35;i++){
  const x=(Math.random()-.5)*17;
  const z=(Math.random()-.5)*15;
@@ -195,36 +328,28 @@ for(let i=0;i<35;i++){
  flower(x,z,['#e9a8bb','#f4d6d9','#f4d99b','#bca7d3'][i%4]);
 }
 
-// ستولي
+/* ستولي 🐶 */
 const stoli=new THREE.Group();
 scene.add(stoli);
 
-// جسمه المنفوش
 sphere(stoli,0,.8,0,.78,.72,.7,'#fffaf2');
 sphere(stoli,0,1.48,.08,.64,.64,.62,'#fffaf2');
 
-// الخدود والأذنان
 sphere(stoli,-.52,1.65,-.05,.23,.32,.25,'#f5eee8');
 sphere(stoli,.52,1.65,-.05,.23,.32,.25,'#f5eee8');
 
-// العيون
 sphere(stoli,-.23,1.55,.62,.075,.09,.055,'#302a30');
 sphere(stoli,.23,1.55,.62,.075,.09,.055,'#302a30');
-
-// الأنف
 sphere(stoli,0,1.36,.69,.09,.07,.06,'#e9a6aa');
 
-// الأرجل
 for(const x of [-.42,.42]){
  for(const z of [-.36,.38]){
   sphere(stoli,x,.25,z,.2,.28,.2,'#fffaf2');
  }
 }
 
-// الذيل
 sphere(stoli,.68,1.05,-.4,.22,.25,.22,'#fffaf2');
 
-// ربطة بنفسجية
 sphere(stoli,0,2.08,.05,.16,.1,.12,'#b99bc9');
 sphere(stoli,-.14,2.08,.05,.15,.09,.09,'#b99bc9');
 sphere(stoli,.14,2.08,.05,.15,.09,.09,'#b99bc9');
@@ -232,7 +357,6 @@ sphere(stoli,.14,2.08,.05,.15,.09,.09,'#b99bc9');
 stoli.position.set(1,0,1);
 stoli.scale.setScalar(1.05);
 
-// منصة صغيرة للزهور
 const path=new THREE.Mesh(
  new THREE.CircleGeometry(1.2,32),
  material('#d7c6b5')
@@ -241,9 +365,8 @@ path.rotation.x=-Math.PI/2;
 path.position.set(1,.025,1);
 scene.add(path);
 
-let entered=false;
+/* التنقل */
 document.getElementById('enter').onclick=()=>{
- entered=true;
  document.getElementById('intro').style.display='none';
  document.getElementById('hud').style.display='flex';
  document.getElementById('hint').style.display='block';
@@ -260,6 +383,325 @@ document.getElementById('camera').onclick=()=>{
  controls.update();
 };
 
+/* المحادثة */
+const panel=document.getElementById('chatPanel');
+const authBox=document.getElementById('authBox');
+const roomBox=document.getElementById('roomBox');
+const chatBox=document.getElementById('chatBox');
+const statusText=document.getElementById('status');
+
+let currentUser=null;
+let currentRoom=null;
+let realtimeChannel=null;
+let shownMessages=new Set();
+
+function status(message){
+ statusText.textContent=message;
+}
+
+function showPanel(section){
+ authBox.classList.add('hidden');
+ roomBox.classList.add('hidden');
+ chatBox.classList.add('hidden');
+ section.classList.remove('hidden');
+}
+
+document.getElementById('openChat').onclick=async()=>{
+ panel.style.display='block';
+ status('جاري التحقق من الحساب...');
+ await loadAccount();
+};
+
+document.getElementById('closeChat').onclick=()=>{
+ panel.style.display='none';
+};
+
+document.getElementById('backToWorld').onclick=()=>{
+ panel.style.display='none';
+};
+
+document.getElementById('signup').onclick=async()=>{
+ const email=document.getElementById('email').value.trim();
+ const password=document.getElementById('password').value;
+
+ if(!email||password.length<6){
+  status('اكتبي بريدك وكلمة مرور من 6 أحرف على الأقل.');
+  return;
+ }
+
+ status('جاري إنشاء الحساب...');
+
+ const {data,error}=await sb.auth.signUp({
+  email,password
+ });
+
+ if(error){
+  status('تعذر إنشاء الحساب: '+error.message);
+  return;
+ }
+
+ if(data.session){
+  await loadAccount();
+ }else{
+  status('تم إنشاء الحساب! افتحي بريدك الإلكتروني وأكدي الحساب، ثم ارجعي وسجلي الدخول.');
+ }
+};
+
+document.getElementById('login').onclick=async()=>{
+ const email=document.getElementById('email').value.trim();
+ const password=document.getElementById('password').value;
+
+ if(!email||!password){
+  status('اكتبي البريد الإلكتروني وكلمة المرور.');
+  return;
+ }
+
+ status('جاري تسجيل الدخول...');
+
+ const {error}=await sb.auth.signInWithPassword({
+  email,password
+ });
+
+ if(error){
+  status('تعذر تسجيل الدخول: '+error.message);
+  return;
+ }
+
+ await loadAccount();
+};
+
+async function loadAccount(){
+ const {data,error}=await sb.auth.getSession();
+
+ if(error){
+  showPanel(authBox);
+  status('حدث خطأ أثناء التحقق من الحساب.');
+  return;
+ }
+
+ currentUser=data.session?.user||null;
+
+ if(!currentUser){
+  currentRoom=null;
+  showPanel(authBox);
+  status('');
+  return;
+ }
+
+ status('أهلًا في عالم بيننا 🤍');
+
+ const {data:membership,error:memberError}=await sb
+  .from('room_members')
+  .select('room_id')
+  .eq('user_id',currentUser.id)
+  .limit(1)
+  .maybeSingle();
+
+ if(memberError){
+  showPanel(roomBox);
+  status('تعذر تحميل الغرفة: '+memberError.message);
+  return;
+ }
+
+ if(membership){
+  await openRoom(membership.room_id);
+ }else{
+  showPanel(roomBox);
+  status('اعملي غرفة جديدة أو أدخلي رمز صاحبتك.');
+ }
+}
+
+/* إنشاء غرفة */
+document.getElementById('createRoom').onclick=async()=>{
+ status('جاري إنشاء غرفتكما...');
+
+ const {data,error}=await sb.rpc('create_private_room');
+
+ if(error){
+  status('تعذر إنشاء الغرفة: '+error.message);
+  return;
+ }
+
+ await openRoom(data,true);
+};
+
+/* الانضمام إلى غرفة */
+document.getElementById('joinRoom').onclick=async()=>{
+ const code=document.getElementById('inviteInput').value.trim();
+
+ if(!code){
+  status('اكتبي رمز الدعوة أولًا.');
+  return;
+ }
+
+ status('جاري الانضمام...');
+
+ const {data,error}=await sb.rpc('join_private_room',{
+  p_invite_code:code
+ });
+
+ if(error){
+  status('تعذر الانضمام: '+error.message);
+  return;
+ }
+
+ await openRoom(data);
+};
+
+/* فتح الغرفة */
+async function openRoom(roomId,created=false){
+ currentRoom=roomId;
+
+ const {data:room,error}=await sb
+  .from('chat_rooms')
+  .select('id,invite_code')
+  .eq('id',roomId)
+  .single();
+
+ if(error){
+  showPanel(roomBox);
+  status('تعذر تحميل بيانات الغرفة: '+error.message);
+  return;
+ }
+
+ showPanel(chatBox);
+
+ if(created){
+  document.getElementById('inviteInfo').classList.remove('hidden');
+  document.getElementById('inviteCode').textContent=room.invite_code;
+ }
+
+ status('غرفتكم جاهزة 🤍');
+
+ await loadMessages();
+
+ if(realtimeChannel){
+  await sb.removeChannel(realtimeChannel);
+ }
+
+ realtimeChannel=sb
+  .channel('room-'+roomId)
+  .on(
+   'postgres_changes',
+   {
+    event:'INSERT',
+    schema:'public',
+    table:'messages',
+    filter:'room_id=eq.'+roomId
+   },
+   payload=>{
+    addMessage(payload.new);
+   }
+  )
+  .subscribe();
+}
+
+/* نسخ رمز الدعوة */
+document.getElementById('copyInvite').onclick=async()=>{
+ const code=document.getElementById('inviteCode').textContent;
+ try{
+  await navigator.clipboard.writeText(code);
+  status('تم نسخ رمز الدعوة 🤍');
+ }catch(e){
+  status('انسخي الرمز بالضغط المطوّل عليه.');
+ }
+};
+
+/* تحميل الرسائل */
+async function loadMessages(){
+ const box=document.getElementById('chatMessages');
+ box.innerHTML='';
+ shownMessages.clear();
+
+ const {data,error}=await sb
+  .from('messages')
+  .select('id,room_id,sender_id,content,created_at')
+  .eq('room_id',currentRoom)
+  .order('created_at',{ascending:true});
+
+ if(error){
+  status('تعذر تحميل الرسائل: '+error.message);
+  return;
+ }
+
+ for(const message of data||[]){
+  addMessage(message);
+ }
+}
+
+/* عرض رسالة */
+function addMessage(message){
+ if(!message||shownMessages.has(message.id))return;
+
+ shownMessages.add(message.id);
+
+ const box=document.getElementById('chatMessages');
+ const item=document.createElement('div');
+
+ item.className='message '+(
+  message.sender_id===currentUser.id?'mine':'theirs'
+ );
+
+ const content=document.createElement('div');
+ content.textContent=message.content;
+
+ const time=document.createElement('small');
+ time.textContent=new Date(message.created_at).toLocaleTimeString(
+  'ar-JO',{hour:'2-digit',minute:'2-digit'}
+ );
+
+ item.appendChild(content);
+ item.appendChild(time);
+ box.appendChild(item);
+
+ box.scrollTop=box.scrollHeight;
+}
+
+/* إرسال رسالة */
+async function sendMessage(){
+ const input=document.getElementById('messageInput');
+ const content=input.value.trim();
+
+ if(!content||!currentRoom||!currentUser)return;
+
+ input.value='';
+
+ const {error}=await sb.from('messages').insert({
+  room_id:currentRoom,
+  sender_id:currentUser.id,
+  content
+ });
+
+ if(error){
+  status('تعذر إرسال الرسالة: '+error.message);
+  input.value=content;
+  return;
+ }
+
+ status('');
+}
+
+document.getElementById('sendMessage').onclick=sendMessage;
+
+document.getElementById('messageInput').addEventListener('keydown',e=>{
+ if(e.key==='Enter')sendMessage();
+});
+
+/* حفظ حالة تسجيل الدخول */
+sb.auth.onAuthStateChange(async(event,session)=>{
+ if(event==='SIGNED_OUT'){
+  currentUser=null;
+  currentRoom=null;
+  if(realtimeChannel){
+   await sb.removeChannel(realtimeChannel);
+   realtimeChannel=null;
+  }
+  showPanel(authBox);
+  status('تم تسجيل الخروج.');
+ }
+});
+
+/* حركة ستولي والعالم */
 function animate(){
  requestAnimationFrame(animate);
  const t=performance.now()*.001;
