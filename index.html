@@ -5,441 +5,270 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>بيننا 🤍</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap');
-
-:root {
-  --pink:#f3dce5;
-  --cream:#fffaf4;
-  --purple:#dcd2ee;
-  --dark:#51465d;
-  --green:#dce9dc;
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;font-family:Arial,sans-serif;background:#dce9df}
+#world{position:fixed;inset:0}
+#intro{
+position:fixed;inset:0;z-index:5;
+display:flex;align-items:center;justify-content:center;
+background:linear-gradient(145deg,#f8e9ed,#e6eee2);
+text-align:center;padding:25px;
 }
-* {box-sizing:border-box}
-body {
-  margin:0;
-  font-family:'Cairo',sans-serif;
-  color:var(--dark);
-  background:linear-gradient(145deg,#fffaf4,#f8eaf0,#eee8f7);
-  min-height:100vh;
+.panel{
+background:#fff9f5eF;border-radius:30px;padding:32px 24px;
+width:min(90%,370px);box-shadow:0 15px 50px #8b718333;
 }
-header {
-  text-align:center;
-  padding:25px 15px 15px;
+h1{color:#876b85;font-size:42px;margin:8px}
+p{color:#8e8290;line-height:1.8}
+button{
+border:0;border-radius:22px;padding:14px 25px;
+background:#a98da9;color:white;font-size:17px;
+cursor:pointer;margin:7px;
 }
-header h1 {
-  font-family:'Amiri',serif;
-  font-size:42px;
-  margin:0;
+#hud{
+display:none;position:fixed;top:15px;right:15px;left:15px;
+z-index:3;justify-content:space-between;align-items:center;
+pointer-events:none;
 }
-header p {margin:0;color:#93849b}
-nav {
-  display:flex;
-  gap:8px;
-  overflow-x:auto;
-  padding:10px;
-  position:sticky;
-  top:0;
-  background:#fffaf4eF;
-  z-index:5;
-  justify-content:flex-start;
+#hud button{pointer-events:auto;background:#fffaf0;color:#806c82;
+padding:11px 16px;font-size:14px;box-shadow:0 3px 15px #5552}
+#hint{
+position:fixed;bottom:18px;left:0;right:0;text-align:center;
+color:#fff;background:#665b5588;padding:12px;z-index:2;
+font-size:13px;display:none;pointer-events:none;
 }
-nav button {
-  border:0;
-  border-radius:22px;
-  padding:10px 15px;
-  background:#eee5ef;
-  color:var(--dark);
-  font-family:inherit;
-  white-space:nowrap;
-  cursor:pointer;
-}
-nav button.active {background:#cbb9dc;color:#fff}
-main {max-width:850px;margin:auto;padding:15px}
-.page {display:none;animation:appear .35s}
-.page.active {display:block}
-@keyframes appear {from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.card {
-  background:#ffffffc9;
-  border:1px solid #fff;
-  border-radius:25px;
-  padding:20px;
-  margin-bottom:15px;
-  box-shadow:0 8px 25px #8f789018;
-}
-h2 {font-family:'Amiri',serif;font-size:28px;margin:0 0 8px}
-h3 {margin:8px 0}
-p {line-height:1.8}
-.hero {
-  background:linear-gradient(140deg,#f1dce9,#e8e0f3,#e5eee3);
-  text-align:center;
-  padding:35px 20px;
-  border-radius:28px;
-}
-.hero .dog {font-size:85px;animation:bob 3s infinite ease-in-out}
-@keyframes bob {50%{transform:translateY(-9px) rotate(3deg)}}
-.small {font-size:13px;color:#91839a}
-.grid {display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.option {
-  border:2px solid transparent;
-  border-radius:20px;
-  background:#fffaf5;
-  padding:14px;
-  text-align:center;
-  cursor:pointer;
-  transition:.2s;
-}
-.option.selected {border-color:#bca5d3;background:#f3eafa}
-.option .emoji {font-size:42px;display:block}
-button.action {
-  border:0;
-  border-radius:18px;
-  padding:11px 18px;
-  background:#bba6d0;
-  color:white;
-  font-family:inherit;
-  cursor:pointer;
-  margin:5px;
-}
-button.soft {background:#f2e4ec;color:#6b5870}
-input,textarea,select {
-  width:100%;
-  padding:12px;
-  border:1px solid #e7dce8;
-  border-radius:15px;
-  background:#fffdfb;
-  font:inherit;
-  margin:7px 0;
-  color:var(--dark);
-}
-.stars {background:#fff4d9;border-radius:20px;padding:10px 15px;display:inline-block}
-.house-scene {
-  text-align:center;
-  padding:30px 15px;
-  background:linear-gradient(#e8e3f4,#f7e8ed,#e4eddf);
-  border-radius:25px;
-}
-.house-scene .big {font-size:95px}
-.photo-wall {display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.photo-wall img {width:100%;border-radius:15px;object-fit:cover;max-height:220px}
-.message {background:#f4e9f1;padding:12px;border-radius:18px;margin:8px 0}
-footer {text-align:center;padding:30px;color:#9c8ca1}
-@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
+<div id="world"></div>
 
-<header>
-  <h1>بيننا 🤍</h1>
-  <p>عالم صغير... يجمع عالمين</p>
-</header>
+<div id="intro">
+ <div class="panel">
+  <div style="font-size:65px">🌷</div>
+  <h1>بيننا</h1>
+  <p>عالم صغير، مليان تفاصيل حلوة<br>ومكان إلكم بعيد عن ضجة العالم.</p>
+  <div style="font-size:55px">🐶</div>
+  <p>ستولي مستنيكم!</p>
+  <button id="enter">ادخلي عالمنا 🤍</button>
+ </div>
+</div>
 
-<nav>
-  <button class="active" onclick="showPage('home',this)">🏡 البيت</button>
-  <button onclick="showPage('stoli',this)">🐶 ستولي</button>
-  <button onclick="showPage('games',this)">🎮 الألعاب</button>
-  <button onclick="showPage('cafe',this)">☕ المقهى</button>
-  <button onclick="showPage('space',this)">🔭 المرصد</button>
-  <button onclick="showPage('memories',this)">📸 الذكريات</button>
-  <button onclick="showPage('chat',this)">💌 الشات</button>
-</nav>
+<div id="hud">
+ <button id="home">بيننا 🌷</button>
+ <button id="camera">تغيير زاوية الرؤية</button>
+</div>
+<div id="hint">اسحبي بإصبعك لتدوير الكاميرا، وقرّبي بإصبعين لاستكشاف عالمنا</div>
 
-<main>
+<script type="module">
+import * as THREE from
+'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import {OrbitControls} from
+'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
 
-<section id="home" class="page active">
-  <div class="hero">
-    <div class="dog">🐶</div>
-    <h2>أهلًا بعودتك!</h2>
-    <p>خدي نفس... هون إلكم عالمكم الصغير 🤍</p>
-    <div class="stars">⭐ <span id="starCount">0</span> نجمة</div>
-  </div>
+const scene=new THREE.Scene();
+scene.background=new THREE.Color('#dce9df');
+scene.fog=new THREE.Fog('#dce9df',18,45);
 
-  <div class="card">
-    <h2>اختاري بيت عالمنا</h2>
-    <p class="small">أول خطوة في رحلتنا... اختاري البيت اللي بتحبيه.</p>
-    <div class="grid">
-      <div class="option" onclick="chooseHouse('كوخ الحكايات','🏡',this)">
-        <span class="emoji">🏡</span><b>كوخ الحكايات</b>
-        <p class="small">دافئ ومحاط بالورد</p>
-      </div>
-      <div class="option" onclick="chooseHouse('القصر الخيالي','🏰',this)">
-        <span class="emoji">🏰</span><b>القصر الخيالي</b>
-        <p class="small">قصر صغير ساحر</p>
-      </div>
-      <div class="option" onclick="chooseHouse('بيت الشجرة','🌳',this)">
-        <span class="emoji">🌳</span><b>بيت الشجرة</b>
-        <p class="small">بين الأغصان</p>
-      </div>
-      <div class="option" onclick="chooseHouse('البيت الأوروبي','🏠',this)">
-        <span class="emoji">🏠</span><b>البيت الأوروبي</b>
-        <p class="small">شرفة مليانة زهور</p>
-      </div>
-    </div>
-    <p id="houseChoice">لسه ما اخترنا بيتنا 🤍</p>
-  </div>
+const camera=new THREE.PerspectiveCamera(
+45,innerWidth/innerHeight,0.1,100
+);
+camera.position.set(9,8,12);
 
-  <div class="house-scene">
-    <div class="big" id="houseEmoji">🏡</div>
-    <h2 id="houseName">عالمنا بانتظارنا</h2>
-    <p>🌷 حديقة ورد · ☕ مقهى · 🔭 مرصد فوق السطح</p>
-  </div>
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+document.getElementById('world').appendChild(renderer.domElement);
 
-  <div class="card">
-    <h2>عالم بيننا الحيّ ✨</h2>
-    <p>🌸 مفاجآت يومية وأحداث غير متوقعة.</p>
-    <p>🐾 مهمة لطيفة من ستولي.</p>
-    <p>🎁 هدايا وأشياء جديدة نكتشفها.</p>
-  </div>
-</section>
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;
+controls.target.set(0,1,0);
+controls.minDistance=5;
+controls.maxDistance=23;
+controls.maxPolarAngle=Math.PI/2.05;
 
-<section id="stoli" class="page">
-  <div class="hero">
-    <div class="dog">🐶</div>
-    <h2>ستولي</h2>
-    <p>كائننا القطني المشاغب 🤍</p>
-    <p>مرحبًا! اشتقت ألعب معكم!</p>
-  </div>
-  <div class="card">
-    <h2>خزانة ستولي 🎀</h2>
-    <p>اختاري له لبس اليوم:</p>
-    <div class="grid">
-      <div class="option" onclick="dress('🎀')"><span class="emoji">🎀</span>ربطة لطيفة</div>
-      <div class="option" onclick="dress('🧥')"><span class="emoji">🧥</span>كنزة شتوية</div>
-      <div class="option" onclick="dress('👒')"><span class="emoji">👒</span>قبعة</div>
-      <div class="option" onclick="dress('🕶️')"><span class="emoji">🕶️</span>نظارات مضحكة</div>
-      <div class="option" onclick="dress('🌙')"><span class="emoji">🌙</span>بيجاما</div>
-      <div class="option" onclick="dress('🚀')"><span class="emoji">🚀</span>بدلة فضاء</div>
-    </div>
-    <h3>إطلالة ستولي:</h3>
-    <div id="outfit" style="font-size:45px">🎀</div>
-  </div>
-  <div class="card">
-    <h2>شو نعمل مع ستولي؟</h2>
-    <button class="action" onclick="stoliAction('ستولي مبسوط وبلعب! 🐾')">نلعب 🎾</button>
-    <button class="action" onclick="stoliAction('ستولي أكل وصار سعيد! 🦴')">نطعميه 🦴</button>
-    <button class="action" onclick="stoliAction('ستولي نام بين الغيوم ☁️')">ينام 💤</button>
-    <p id="stoliReply">ستولي بستنى اهتمامكم!</p>
-  </div>
-</section>
+scene.add(new THREE.HemisphereLight('#fff7ed','#81977c',2));
+const sun=new THREE.DirectionalLight('#fff2d7',3);
+sun.position.set(-5,12,7);
+sun.castShadow=true;
+scene.add(sun);
 
-<section id="games" class="page">
-  <div class="hero">
-    <h2>وقت اللعب! 🎮</h2>
-    <p>مين رح تفوز اليوم؟</p>
-  </div>
-  <div class="card">
-    <h2>🐾 ستولي خربها</h2>
-    <p>دخلتوا الحديقة ولقيتوا فوضى غريبة... شو عمل ستولي؟</p>
-    <button class="action" onclick="gameAnswer('ستولي زرع السكاكر بالحديقة! 🍬')">زرع سكاكر 🍬</button>
-    <button class="action" onclick="gameAnswer('ستولي خبّى كل الجوارب! 🧦')">خبّى الجوارب 🧦</button>
-    <button class="action" onclick="gameAnswer('ستولي نام داخل أصيص الورد! 🌷')">نام بالورد 🌷</button>
-    <p id="gameReply"></p>
-  </div>
-  <div class="card">
-    <h2>🤪 مين المجنونة؟</h2>
-    <p id="question">لو ستولي صار مدير البيت، شو أول قرار رح ياخده؟</p>
-    <button class="action soft" onclick="vote('ممنوع النوم إلا جنبه')">ممنوع النوم إلا جنبه 🐶</button>
-    <button class="action soft" onclick="vote('قهوة ومارشميلو كل يوم')">قهوة ومارشميلو كل يوم ☕</button>
-    <button class="action soft" onclick="vote('نحوّل البيت لمسبح')">نحوّل البيت لمسبح 🏊</button>
-    <p id="voteReply"></p>
-  </div>
-  <div class="card">
-    <h2>🏆 مكافآتنا</h2>
-    <p>كل فوز ممكن يضيف نجوم لعالمنا.</p>
-    <button class="action" onclick="earnStar()">جربي مكافأة تجريبية ⭐</button>
-  </div>
-</section>
-
-<section id="cafe" class="page">
-  <div class="hero">
-    <h2>مقهى بيننا ☕</h2>
-    <p>قهوة دافئة وحلويات وأحلى جلسة.</p>
-  </div>
-  <div class="card">
-    <h2>حضّري مشروبك</h2>
-    <label>اختاري المشروب</label>
-    <select id="drink">
-      <option>قهوة</option>
-      <option>لاتيه</option>
-      <option>موكا</option>
-      <option>هوت شوكليت</option>
-      <option>شاي</option>
-      <option>قهوة مثلجة</option>
-    </select>
-    <label>الإضافات</label>
-    <div class="grid">
-      <div class="option" onclick="addTopping('مارشميلو')"><span class="emoji">🍡</span>مارشميلو</div>
-      <div class="option" onclick="addTopping('سوس ملون')"><span class="emoji">🍭</span>سوس ملون</div>
-      <div class="option" onclick="addTopping('كراميل')"><span class="emoji">🍯</span>كراميل</div>
-      <div class="option" onclick="addTopping('سكاكر')"><span class="emoji">🍬</span>سكاكر</div>
-      <div class="option" onclick="addTopping('كريمة')"><span class="emoji">🍦</span>كريمة</div>
-      <div class="option" onclick="addTopping('شوكولاتة')"><span class="emoji">🍫</span>شوكولاتة</div>
-    </div>
-    <p id="toppings">الإضافات: لا يوجد</p>
-    <button class="action" onclick="makeDrink()">حضّري مشروبي ☕</button>
-    <h3 id="drinkResult"></h3>
-  </div>
-  <div class="card">
-    <h2>ركن الحلويات 🍰</h2>
-    <p>كوكيز، دونات، كيك، آيس كريم... وكل وحدة تزين حصتها!</p>
-    <div style="font-size:45px;text-align:center">🍩 🍪 🧁 🍦 🍰</div>
-  </div>
-</section>
-
-<section id="space" class="page">
-  <div class="hero" style="background:linear-gradient(145deg,#34304e,#635a82,#a99cbd);color:white">
-    <h2>مرصد بيننا 🔭</h2>
-    <p>فوق سطح بيتنا... وتحت سماء مليانة أسرار.</p>
-    <div style="font-size:65px">🌙 ✨ 🪐 ⭐</div>
-  </div>
-  <div class="card">
-    <h2>مرصدنا الخاص</h2>
-    <p>🔭 تلسكوب لمراقبة السماء.</p>
-    <p>🌌 خريطة النجوم والكوكبات.</p>
-    <p>🪐 موسوعة صغيرة للكواكب.</p>
-    <p>📔 دفتر لاكتشافاتنا السماوية.</p>
-  </div>
-  <div class="card">
-    <h2>شو بدنا نراقب الليلة؟</h2>
-    <div class="grid">
-      <div class="option" onclick="observe('القمر 🌙')"><span class="emoji">🌙</span>القمر</div>
-      <div class="option" onclick="observe('زحل 🪐')"><span class="emoji">🪐</span>زحل</div>
-      <div class="option" onclick="observe('النجوم ⭐')"><span class="emoji">⭐</span>النجوم</div>
-      <div class="option" onclick="observe('المجرات 🌌')"><span class="emoji">🌌</span>المجرات</div>
-    </div>
-    <p id="observation">اختاري وجهتنا السماوية.</p>
-  </div>
-</section>
-
-<section id="memories" class="page">
-  <div class="hero">
-    <h2>دفتر ذكرياتنا 📸</h2>
-    <p>صور صغيرة، لحظات كبيرة.</p>
-  </div>
-  <div class="card">
-    <h2>ضيفي صورة</h2>
-    <input type="file" accept="image/*" id="photoInput">
-    <input id="photoCaption" placeholder="اكتبي تعليقًا صغيرًا على الصورة...">
-    <button class="action" onclick="addPhoto()">أضيفي للذكريات 🤍</button>
-    <p class="small">الصور هنا تظهر على هذا الجهاز فقط في هذه النسخة التجريبية.</p>
-  </div>
-  <div class="card">
-    <h2>ألبوم بيننا</h2>
-    <div class="photo-wall" id="photoWall"></div>
-  </div>
-</section>
-
-<section id="chat" class="page">
-  <div class="hero">
-    <h2>مساحة الحكي 💌</h2>
-    <p>كل الحكايات إلها مكان هون.</p>
-  </div>
-  <div class="card">
-    <div id="messages">
-      <div class="message">🤍 أهلًا في عالم بيننا!</div>
-    </div>
-    <textarea id="messageText" rows="2" placeholder="اكتبي رسالة..."></textarea>
-    <button class="action" onclick="sendMessage()">إرسال 💌</button>
-    <p class="small">الشات في هذه النسخة تجريبي ومحلي، وليس متصلًا بحساب صاحبتك بعد.</p>
-  </div>
-</section>
-
-</main>
-<footer>صُنع بحب لعالم بيننا 🤍</footer>
-
-<script>
-let stars = Number(localStorage.getItem('bainnaStars') || 0);
-let toppings = [];
-let photos = [];
-
-function showPage(id,btn) {
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
+function material(color,roughness=1){
+ return new THREE.MeshStandardMaterial({color,roughness});
+}
+function box(x,y,z,w,h,d,color){
+ const m=new THREE.Mesh(
+  new THREE.BoxGeometry(w,h,d),material(color)
+ );
+ m.position.set(x,y,z);
+ m.castShadow=true;m.receiveShadow=true;
+ scene.add(m);return m;
+}
+function sphere(parent,x,y,z,sx,sy,sz,color){
+ const m=new THREE.Mesh(
+  new THREE.SphereGeometry(1,24,18),material(color)
+ );
+ m.position.set(x,y,z);
+ m.scale.set(sx,sy,sz);
+ m.castShadow=true;
+ parent.add(m);return m;
 }
 
-function chooseHouse(name,emoji,el) {
-  document.querySelectorAll('#home .option').forEach(o=>o.classList.remove('selected'));
-  el.classList.add('selected');
-  document.getElementById('houseChoice').textContent='اخترنا: '+name+' 🤍';
-  document.getElementById('houseName').textContent=name;
-  document.getElementById('houseEmoji').textContent=emoji;
-  localStorage.setItem('bainnaHouse',name);
-  localStorage.setItem('bainnaHouseEmoji',emoji);
+// الحديقة
+const ground=new THREE.Mesh(
+ new THREE.PlaneGeometry(60,60),
+ material('#a9c49e')
+);
+ground.rotation.x=-Math.PI/2;
+ground.receiveShadow=true;
+scene.add(ground);
+
+// ممر الحديقة
+for(let i=0;i<6;i++){
+ const stone=new THREE.Mesh(
+  new THREE.CylinderGeometry(.55,.55,.09,24),
+  material('#e8d9c9')
+ );
+ stone.position.set(0,.06,4-i*1.05);
+ stone.castShadow=true;
+ scene.add(stone);
 }
 
-function dress(item) {
-  document.getElementById('outfit').textContent=item;
-  document.querySelector('#stoli .dog').textContent='🐶 '+item;
-}
-function stoliAction(text) {
-  document.getElementById('stoliReply').textContent=text;
-}
-function gameAnswer(text) {
-  document.getElementById('gameReply').textContent=text;
-}
-function vote(answer) {
-  document.getElementById('voteReply').textContent='اختيارك: '+answer+' 🤭';
-}
-function earnStar() {
-  stars++;
-  saveStars();
-  alert('كسبتي نجمة تجريبية! ⭐');
-}
-function saveStars() {
-  localStorage.setItem('bainnaStars',stars);
-  document.getElementById('starCount').textContent=stars;
-}
-function addTopping(item) {
-  toppings.push(item);
-  document.getElementById('toppings').textContent='الإضافات: '+toppings.join('، ');
-}
-function makeDrink() {
-  const drink=document.getElementById('drink').value;
-  document.getElementById('drinkResult').textContent=
-    '☕ مشروبك: '+drink+' مع '+(toppings.join('، ') || 'بدون إضافات')+' 🤎';
-  toppings=[];
-  document.getElementById('toppings').textContent='الإضافات: لا يوجد';
-}
-function observe(thing) {
-  document.getElementById('observation').textContent='وجهتنا الليلة: '+thing+' ✨';
-}
-function addPhoto() {
-  const file=document.getElementById('photoInput').files[0];
-  if(!file) {alert('اختاري صورة أولًا 🤍');return;}
-  const reader=new FileReader();
-  reader.onload=function(e) {
-    const img=document.createElement('img');
-    img.src=e.target.result;
-    img.alt='ذكرى من بيننا';
-    const wall=document.getElementById('photoWall');
-    const box=document.createElement('div');
-    box.appendChild(img);
-    const caption=document.createElement('p');
-    caption.textContent=document.getElementById('photoCaption').value || 'ذكرى جميلة 🤍';
-    box.appendChild(caption);
-    wall.prepend(box);
-  };
-  reader.readAsDataURL(file);
-}
-function sendMessage() {
-  const input=document.getElementById('messageText');
-  if(!input.value.trim()) return;
-  const msg=document.createElement('div');
-  msg.className='message';
-  msg.textContent='🤍 '+input.value;
-  document.getElementById('messages').appendChild(msg);
-  input.value='';
-}
-saveStars();
+// البيت
+box(-4,1.6,-2,4.5,3.2,3.7,'#f4dfd0');
+box(-4,3.8,-2,5.1,.3,4.3,'#9b778b');
 
-const savedHouse=localStorage.getItem('bainnaHouse');
-const savedEmoji=localStorage.getItem('bainnaHouseEmoji');
-if(savedHouse && savedEmoji) {
-  document.getElementById('houseName').textContent=savedHouse;
-  document.getElementById('houseEmoji').textContent=savedEmoji;
-  document.getElementById('houseChoice').textContent='البيت المختار: '+savedHouse;
+// السقف
+const roof=new THREE.Mesh(
+ new THREE.ConeGeometry(3.4,2.5,4),
+ material('#a97983')
+);
+roof.position.set(-4,5.15,-2);
+roof.rotation.y=Math.PI/4;
+roof.castShadow=true;
+scene.add(roof);
+
+// الباب والشبابيك
+box(-4,.95,-.1,1.05,1.9,.12,'#987b69');
+box(-5.3,2,-.08,.8,.9,.12,'#b5d4d5');
+box(-2.7,2,-.08,.8,.9,.12,'#b5d4d5');
+
+// الأشجار
+function tree(x,z){
+ const trunk=new THREE.Mesh(
+  new THREE.CylinderGeometry(.18,.25,1.5,12),
+  material('#92745b')
+ );
+ trunk.position.set(x,.75,z);scene.add(trunk);
+ sphere(scene,x,2,z,.95,1.15,.95,'#779b79');
+ sphere(scene,x-.5,1.8,z,.65,.7,.65,'#8eae89');
 }
+tree(5,-3);tree(6,3);tree(-7,3);tree(-7,-5);
+
+// الورود
+function flower(x,z,color){
+ const g=new THREE.Group();
+ for(let i=0;i<5;i++){
+  const a=i*Math.PI*2/5;
+  sphere(g,Math.cos(a)*.14,.25,Math.sin(a)*.14,
+   .12,.12,.12,color);
+ }
+ sphere(g,0,.25,0,.09,.09,.09,'#e9c56e');
+ const stem=new THREE.Mesh(
+  new THREE.CylinderGeometry(.025,.035,.35,8),
+  material('#628968')
+ );
+ stem.position.y=.02;g.add(stem);
+ g.position.set(x,0,z);scene.add(g);
+}
+for(let i=0;i<35;i++){
+ const x=(Math.random()-.5)*17;
+ const z=(Math.random()-.5)*15;
+ if(x>-2&&x<2&&z>0&&z<5)continue;
+ flower(x,z,['#e9a8bb','#f4d6d9','#f4d99b','#bca7d3'][i%4]);
+}
+
+// ستولي
+const stoli=new THREE.Group();
+scene.add(stoli);
+
+// جسمه المنفوش
+sphere(stoli,0,.8,0,.78,.72,.7,'#fffaf2');
+sphere(stoli,0,1.48,.08,.64,.64,.62,'#fffaf2');
+
+// الخدود والأذنان
+sphere(stoli,-.52,1.65,-.05,.23,.32,.25,'#f5eee8');
+sphere(stoli,.52,1.65,-.05,.23,.32,.25,'#f5eee8');
+
+// العيون
+sphere(stoli,-.23,1.55,.62,.075,.09,.055,'#302a30');
+sphere(stoli,.23,1.55,.62,.075,.09,.055,'#302a30');
+
+// الأنف
+sphere(stoli,0,1.36,.69,.09,.07,.06,'#e9a6aa');
+
+// الأرجل
+for(const x of [-.42,.42]){
+ for(const z of [-.36,.38]){
+  sphere(stoli,x,.25,z,.2,.28,.2,'#fffaf2');
+ }
+}
+
+// الذيل
+sphere(stoli,.68,1.05,-.4,.22,.25,.22,'#fffaf2');
+
+// ربطة بنفسجية
+sphere(stoli,0,2.08,.05,.16,.1,.12,'#b99bc9');
+sphere(stoli,-.14,2.08,.05,.15,.09,.09,'#b99bc9');
+sphere(stoli,.14,2.08,.05,.15,.09,.09,'#b99bc9');
+
+stoli.position.set(1,0,1);
+stoli.scale.setScalar(1.05);
+
+// منصة صغيرة للزهور
+const path=new THREE.Mesh(
+ new THREE.CircleGeometry(1.2,32),
+ material('#d7c6b5')
+);
+path.rotation.x=-Math.PI/2;
+path.position.set(1,.025,1);
+scene.add(path);
+
+let entered=false;
+document.getElementById('enter').onclick=()=>{
+ entered=true;
+ document.getElementById('intro').style.display='none';
+ document.getElementById('hud').style.display='flex';
+ document.getElementById('hint').style.display='block';
+};
+
+document.getElementById('home').onclick=()=>{
+ document.getElementById('intro').style.display='flex';
+ document.getElementById('hud').style.display='none';
+ document.getElementById('hint').style.display='none';
+};
+
+document.getElementById('camera').onclick=()=>{
+ camera.position.set(-camera.position.x,camera.position.y,camera.position.z);
+ controls.update();
+};
+
+function animate(){
+ requestAnimationFrame(animate);
+ const t=performance.now()*.001;
+ stoli.position.y=Math.sin(t*2)*.07;
+ stoli.rotation.y=Math.sin(t*.8)*.15;
+ controls.update();
+ renderer.render(scene,camera);
+}
+animate();
+
+addEventListener('resize',()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+});
 </script>
 </body>
 </html>
